@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PURE — L'eau vivante</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Jost:wght@100;200;300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#020a0f;
+  --ink:#071520;
+  --navy:#0a2035;
+  --teal:#0e6e8c;
+  --sky:#38b6d8;
+  --foam:#a8dce8;
+  --white:#f0f8fb;
+  --gold:#c9a96e;
+  --gold2:#e8c98a;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Jost',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+}
+
+/* ── CANVAS WATER ── */
+#waterCanvas{
+  position:fixed;top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.18;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.8rem 5rem;
+  mix-blend-mode:normal;
+}
+nav::before{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(2,10,15,0.7),transparent);
+  backdrop-filter:blur(0px);
+  pointer-events:none;
+}
+.logo{
+  position:relative;z-index:1;
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:900;
+  letter-spacing:0.4em;
+  color:var(--white);
+  text-decoration:none;
+}
+.logo span{color:var(--sky);}
+.nav-right{
+  position:relative;z-index:1;
+  display:flex;align-items:center;gap:3rem;
+}
+.nav-right a{
+  font-size:0.65rem;font-weight:200;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--foam);text-decoration:none;
+  transition:color 0.3s;
+}
+.nav-right a:hover{color:var(--sky);}
+.nav-btn{
+  padding:0.6rem 1.6rem;
+  border:1px solid var(--sky);
+  color:var(--sky)!important;
+  transition:background 0.3s,color 0.3s!important;
+}
+.nav-btn:hover{background:var(--sky)!important;color:var(--black)!important;}
+
+/* ── HERO ── */
+.hero{
+  position:relative;
+  height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  overflow:hidden;
+  z-index:1;
+}
+
+/* Big background text */
+.hero-bg-text{
+  position:absolute;
+  font-family:'Playfair Display',serif;
+  font-size:38vw;font-weight:900;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(56,182,216,0.08);
+  letter-spacing:-0.05em;
+  top:50%;transform:translateY(-50%);
+  user-select:none;pointer-events:none;
+  animation:bgDrift 20s ease-in-out infinite alternate;
+}
+@keyframes bgDrift{
+  from{transform:translateY(-52%) translateX(-1%);}
+  to{transform:translateY(-48%) translateX(1%);}
+}
+
+/* Ripple rings */
+.rings{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+}
+.ring{
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(56,182,216,0.15);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  animation:ringExpand 6s ease-out infinite;
+}
+.ring:nth-child(1){width:200px;height:200px;animation-delay:0s;}
+.ring:nth-child(2){width:400px;height:400px;animation-delay:1.5s;}
+.ring:nth-child(3){width:600px;height:600px;animation-delay:3s;}
+.ring:nth-child(4){width:800px;height:800px;animation-delay:4.5s;}
+@keyframes ringExpand{
+  0%{opacity:0.5;transform:translate(-50%,-50%) scale(0.8);}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.2);}
+}
+
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;
+}
+.hero-eyebrow{
+  font-size:0.65rem;font-weight:200;
+  letter-spacing:0.6em;text-transform:uppercase;
+  color:var(--sky);margin-bottom:2rem;
+  animation:fadeUp 1.2s ease 0.2s both;
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(5rem,15vw,14rem);
+  font-weight:900;
+  line-height:0.9;
+  letter-spacing:-0.02em;
+  background:linear-gradient(135deg,var(--white) 0%,var(--foam) 30%,var(--sky) 60%,var(--gold) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  animation:fadeUp 1.2s ease 0.4s both;
+}
+.hero-title em{
+  font-style:italic;
+  display:block;
+  font-size:0.55em;
+  letter-spacing:0.15em;
+  color:var(--foam);
+  -webkit-text-fill-color:var(--foam);
+  margin-top:0.3em;
+}
+.hero-subtitle{
+  font-size:clamp(0.8rem,1.5vw,1.1rem);
+  font-weight:200;
+  letter-spacing:0.15em;
+  color:rgba(168,220,232,0.7);
+  margin-top:2rem;
+  animation:fadeUp 1.2s ease 0.6s both;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.hero-actions{
+  margin-top:3.5rem;
+  display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp 1.2s ease 0.8s both;
+}
+.btn-glass{
+  padding:1rem 2.8rem;
+  background:rgba(56,182,216,0.1);
+  border:1px solid rgba(56,182,216,0.4);
+  color:var(--white);
+  font-family:'Jost',sans-serif;
+  font-size:0.65rem;font-weight:300;
+  letter-spacing:0.35em;text-transform:uppercase;
+  text-decoration:none;
+  backdrop-filter:blur(10px);
+  transition:all 0.4s;
+  position:relative;overflow:hidden;
+}
+.btn-glass::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(56,182,216,0.3),transparent);
+  opacity:0;transition:opacity 0.4s;
+}
+.btn-glass:hover{border-color:var(--sky);transform:translateY(-3px);}
+.btn-glass:hover::before{opacity:1;}
+.btn-gold{
+  padding:1rem 2.8rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--black);
+  font-family:'Jost',sans-serif;
+  font-size:0.65rem;font-weight:400;
+  letter-spacing:0.35em;text-transform:uppercase;
+  text-decoration:none;
+  transition:all 0.4s;
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(201,169,110,0.3);}
+
+/* Scroll line */
+.scroll-indicator{
+  position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:1rem;
+  z-index:2;
+}
+.scroll-indicator span{
+  font-size:0.55rem;letter-spacing:0.4em;text-transform:uppercase;
+  color:rgba(168,220,232,0.4);writing-mode:vertical-rl;
+}
+.scroll-track{
+  width:1px;height:80px;
+  background:linear-gradient(to bottom,rgba(56,182,216,0.5),transparent);
+  position:relative;overflow:hidden;
+}
+.scroll-track::after{
+  content:'';
+  position:absolute;top:-100%;left:0;
+  width:1px;height:50%;
+  background:var(--sky);
+  animation:scrollTrack 2s ease-in-out infinite;
+}
+@keyframes scrollTrack{
+  to{top:200%;}
+}
+
+/* ── MARQUEE ── */
+.marquee-section{
+  position:relative;z-index:1;
+  padding:2rem 0;
+  border-top:1px solid rgba(56,182,216,0.1);
+  border-bottom:1px solid rgba(56,182,216,0.1);
+  overflow:hidden;
+  background:rgba(14,110,140,0.05);
+}
+.marquee-track{
+  display:flex;gap:4rem;
+  animation:marquee 20s linear infinite;
+  width:max-content;
+}
+.marquee-item{
+  display:flex;align-items:center;gap:1.5rem;
+  font-size:0.65rem;font-weight:200;
+  letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--foam);white-space:nowrap;
+}
+.marquee-dot{
+  width:4px;height:4px;border-radius:50%;
+  background:var(--sky);flex-shrink:0;
+}
+@keyframes marquee{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:1;}
+
+.s-label{
+  font-size:0.6rem;font-weight:200;
+  letter-spacing:0.5em;text-transform:uppercase;
+  color:var(--sky);margin-bottom:1.2rem;
+}
+.s-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,5vw,4rem);
+  font-weight:700;line-height:1.1;
+  color:var(--white);
+}
+.s-title em{font-style:italic;color:var(--sky);}
+
+/* ── STORY ── */
+.story{
+  padding:10rem 5rem;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:center;
+}
+.story-left{position:relative;}
+.story-img-frame{
+  position:relative;
+  width:100%;padding-bottom:120%;
+  overflow:hidden;
+}
+.story-img-inner{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 40% 60%, rgba(14,110,140,0.5) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 40% at 70% 30%, rgba(56,182,216,0.2) 0%, transparent 60%),
+    linear-gradient(160deg,var(--navy),var(--black));
+  display:flex;align-items:center;justify-content:center;
+}
+/* Animated water drop SVG */
+.big-drop{
+  width:55%;
+  animation:dropFloat 5s ease-in-out infinite;
+  filter:drop-shadow(0 0 60px rgba(56,182,216,0.4));
+}
+@keyframes dropFloat{
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-15px) scale(1.02);}
+}
+.story-badge{
+  position:absolute;
+  bottom:-2rem;right:-2rem;
+  width:110px;height:110px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  color:var(--black);
+}
+.story-badge strong{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;font-weight:900;line-height:1;
+}
+.story-badge span{font-size:0.5rem;letter-spacing:0.15em;text-transform:uppercase;}
+
+.story-right{padding-left:2rem;}
+.story-right p{
+  font-size:0.9rem;font-weight:200;
+  line-height:2;color:rgba(168,220,232,0.75);
+  margin-top:2rem;
+}
+.story-line{
+  display:flex;gap:2rem;align-items:center;
+  margin-top:3rem;padding-top:2rem;
+  border-top:1px solid rgba(56,182,216,0.15);
+}
+.story-stat{flex:1;text-align:center;}
+.story-stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:2.5rem;font-weight:700;
+  color:var(--sky);line-height:1;
+}
+.story-stat-l{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--foam);margin-top:0.5rem;}
+
+/* ── PRODUCTS ── */
+.products{
+  padding:8rem 5rem;
+  background:linear-gradient(180deg,transparent,rgba(10,32,53,0.4),transparent);
+}
+.products-head{text-align:center;margin-bottom:5rem;}
+.products-head .s-title{margin-top:0.5rem;}
+
+.prod-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0;
+  max-width:1000px;margin:0 auto;
+  border:1px solid rgba(56,182,216,0.12);
+}
+.prod-card{
+  padding:3.5rem 2.5rem;
+  border-right:1px solid rgba(56,182,216,0.12);
+  text-align:center;
+  position:relative;overflow:hidden;
+  transition:background 0.5s;
+  cursor:default;
+}
+.prod-card:last-child{border-right:none;}
+.prod-card::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(to right,transparent,var(--sky),transparent);
+  transform:scaleX(0);
+  transition:transform 0.5s;
+}
+.prod-card:hover{background:rgba(56,182,216,0.05);}
+.prod-card:hover::after{transform:scaleX(1);}
+
+.prod-num{
+  font-family:'Playfair Display',serif;
+  font-size:4rem;font-weight:900;
+  color:rgba(56,182,216,0.08);
+  line-height:1;margin-bottom:1.5rem;
+  transition:color 0.5s;
+}
+.prod-card:hover .prod-num{color:rgba(56,182,216,0.15);}
+.prod-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;font-weight:700;
+  color:var(--white);margin-bottom:1rem;
+  letter-spacing:0.05em;
+}
+.prod-name em{font-style:italic;color:var(--sky);}
+.prod-desc{
+  font-size:0.75rem;font-weight:200;
+  line-height:1.9;color:rgba(168,220,232,0.6);
+  margin-bottom:2rem;
+}
+.prod-price{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;font-weight:400;
+  color:var(--gold);
+}
+.prod-sizes{
+  font-size:0.6rem;letter-spacing:0.2em;
+  color:rgba(168,220,232,0.4);
+  text-transform:uppercase;margin-top:0.3rem;
+}
+
+/* ── FEATURES GRID ── */
+.features{padding:8rem 5rem;}
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  grid-template-rows:repeat(2,auto);
+  gap:1px;
+  background:rgba(56,182,216,0.1);
+  margin-top:4rem;
+  max-width:900px;
+}
+.feat{
+  background:var(--black);
+  padding:3.5rem;
+  transition:background 0.4s;
+}
+.feat:hover{background:rgba(14,110,140,0.08);}
+.feat-icon{
+  width:48px;height:48px;margin-bottom:1.5rem;
+  color:var(--sky);
+}
+.feat-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;font-weight:700;
+  color:var(--white);margin-bottom:0.8rem;
+}
+.feat-text{
+  font-size:0.78rem;font-weight:200;
+  line-height:1.9;color:rgba(168,220,232,0.6);
+}
+
+/* ── FULL BLEED ── */
+.fullbleed{
+  padding:12rem 5rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 50%,rgba(14,110,140,0.15) 0%,transparent 70%),
+    var(--black);
+}
+.fullbleed::before,
+.fullbleed::after{
+  content:'';
+  position:absolute;left:0;right:0;height:1px;
+  background:linear-gradient(to right,transparent,rgba(56,182,216,0.3),transparent);
+}
+.fullbleed::before{top:0;}
+.fullbleed::after{bottom:0;}
+
+.fullbleed-quote{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,4.5rem);
+  font-weight:400;font-style:italic;
+  line-height:1.3;
+  color:var(--white);
+  max-width:900px;margin:0 auto;
+}
+.fullbleed-quote strong{
+  font-weight:900;
+  background:linear-gradient(135deg,var(--sky),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.fullbleed-author{
+  margin-top:3rem;
+  font-size:0.65rem;letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--sky);
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials{padding:8rem 5rem;}
+.testi-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2rem;margin-top:4rem;
+}
+.testi{
+  padding:2.5rem;
+  border:1px solid rgba(56,182,216,0.1);
+  position:relative;
+  transition:border-color 0.4s,transform 0.4s;
+}
+.testi:hover{border-color:rgba(56,182,216,0.3);transform:translateY(-5px);}
+.testi::before{
+  content:'\201C';
+  font-family:'Playfair Display',serif;
+  font-size:5rem;line-height:0.5;
+  color:rgba(56,182,216,0.15);
+  position:absolute;top:2rem;left:2rem;
+}
+.testi-text{
+  font-size:0.82rem;font-weight:200;
+  line-height:1.9;color:rgba(168,220,232,0.7);
+  margin-top:1rem;font-style:italic;
+}
+.testi-author{
+  margin-top:2rem;
+  font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--sky);
+}
+.testi-stars{color:var(--gold);font-size:0.7rem;margin-top:0.3rem;}
+
+/* ── FOOTER ── */
+footer{
+  position:relative;z-index:1;
+  padding:6rem 5rem 3rem;
+  border-top:1px solid rgba(56,182,216,0.1);
+}
+.footer-top{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:4rem;margin-bottom:5rem;
+}
+.footer-brand .logo{font-size:2rem;}
+.footer-brand p{
+  font-size:0.78rem;font-weight:200;
+  line-height:1.9;color:rgba(168,220,232,0.5);
+  margin-top:1.5rem;max-width:280px;
+}
+.footer-col h4{
+  font-size:0.6rem;font-weight:300;
+  letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--sky);margin-bottom:1.5rem;
+}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:0.8rem;}
+.footer-col ul li a{
+  font-size:0.78rem;font-weight:200;
+  color:rgba(168,220,232,0.5);text-decoration:none;
+  transition:color 0.3s;
+}
+.footer-col ul li a:hover{color:var(--white);}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:2rem;
+  border-top:1px solid rgba(56,182,216,0.08);
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-bottom p{
+  font-size:0.6rem;font-weight:200;
+  letter-spacing:0.1em;color:rgba(168,220,232,0.3);
+}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.9s ease,transform 0.9s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity 0.9s ease,transform 0.9s ease;}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity 0.9s ease,transform 0.9s ease;}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+
+/* ── ORDER SECTION ── */
+.order-section{
+  padding:8rem 5rem;
+  background:linear-gradient(180deg,transparent,rgba(10,32,53,0.3),transparent);
+  position:relative;z-index:1;
+}
+.order-section::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(to right,transparent,rgba(56,182,216,0.3),transparent);
+}
+.order-inner{
+  max-width:900px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:start;
+}
+.order-left{}
+.order-left .s-title{margin-top:0.5rem;}
+.order-left p{
+  font-size:0.85rem;font-weight:200;line-height:1.9;
+  color:rgba(168,220,232,0.65);margin-top:1.5rem;
+}
+
+/* Payment badges */
+.payment-title{
+  font-size:0.6rem;font-weight:300;letter-spacing:0.35em;
+  text-transform:uppercase;color:var(--sky);
+  margin-top:2.5rem;margin-bottom:1rem;
+}
+.payment-methods{
+  display:flex;flex-wrap:wrap;gap:0.8rem;
+}
+.pay-badge{
+  display:flex;align-items:center;gap:0.6rem;
+  padding:0.55rem 1rem;
+  border:1px solid rgba(56,182,216,0.2);
+  background:rgba(56,182,216,0.04);
+  border-radius:4px;
+  font-size:0.65rem;font-weight:300;
+  letter-spacing:0.1em;color:var(--foam);
+  transition:border-color 0.3s,background 0.3s;
+}
+.pay-badge:hover{border-color:rgba(56,182,216,0.5);background:rgba(56,182,216,0.08);}
+.pay-badge svg{width:20px;height:14px;flex-shrink:0;}
+
+.secure-note{
+  display:flex;align-items:center;gap:0.6rem;
+  margin-top:1.5rem;
+  font-size:0.65rem;font-weight:200;
+  color:rgba(168,220,232,0.4);
+}
+.secure-note svg{width:14px;height:14px;color:var(--sky);}
+
+/* ORDER FORM */
+.order-form{
+  background:rgba(56,182,216,0.04);
+  border:1px solid rgba(56,182,216,0.15);
+  padding:2.5rem;
+}
+.order-form h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;font-weight:700;
+  color:var(--white);margin-bottom:2rem;
+  letter-spacing:0.05em;
+}
+.form-group{margin-bottom:1.2rem;}
+.form-group label{
+  display:block;
+  font-size:0.6rem;font-weight:300;
+  letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--sky);margin-bottom:0.5rem;
+}
+.form-group input,
+.form-group select{
+  width:100%;
+  padding:0.8rem 1rem;
+  background:rgba(2,10,15,0.6);
+  border:1px solid rgba(56,182,216,0.2);
+  color:var(--white);
+  font-family:'Jost',sans-serif;
+  font-size:0.82rem;font-weight:200;
+  outline:none;
+  transition:border-color 0.3s;
+  appearance:none;
+}
+.form-group input::placeholder{color:rgba(168,220,232,0.3);}
+.form-group input:focus,
+.form-group select:focus{border-color:var(--sky);}
+.form-group select option{background:var(--navy);color:var(--white);}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+.form-qty{display:flex;align-items:center;gap:0;}
+.qty-btn{
+  width:36px;height:36px;
+  background:rgba(56,182,216,0.1);
+  border:1px solid rgba(56,182,216,0.2);
+  color:var(--sky);
+  font-size:1.2rem;line-height:1;
+  cursor:pointer;
+  transition:background 0.2s;
+  display:flex;align-items:center;justify-content:center;
+}
+.qty-btn:hover{background:rgba(56,182,216,0.2);}
+.qty-input{
+  width:50px;height:36px;
+  text-align:center;
+  background:rgba(2,10,15,0.6);
+  border-top:1px solid rgba(56,182,216,0.2);
+  border-bottom:1px solid rgba(56,182,216,0.2);
+  border-left:none;border-right:none;
+  color:var(--white);
+  font-family:'Jost',sans-serif;
+  font-size:0.9rem;font-weight:300;
+  outline:none;
+}
+
+/* Payment selector */
+.pay-select-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;
+  margin-top:0.5rem;
+}
+.pay-option{
+  padding:0.7rem 0.5rem;
+  border:1px solid rgba(56,182,216,0.15);
+  background:transparent;
+  color:var(--foam);
+  font-size:0.6rem;font-weight:200;
+  letter-spacing:0.1em;
+  cursor:pointer;text-align:center;
+  transition:all 0.3s;
+  display:flex;flex-direction:column;align-items:center;gap:0.4rem;
+}
+.pay-option svg{width:22px;height:16px;}
+.pay-option:hover,.pay-option.active{
+  border-color:var(--sky);
+  background:rgba(56,182,216,0.1);
+  color:var(--white);
+}
+
+.order-total{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 0;
+  border-top:1px solid rgba(56,182,216,0.15);
+  margin-top:1.5rem;margin-bottom:1.5rem;
+}
+.order-total span{font-size:0.7rem;font-weight:200;letter-spacing:0.2em;text-transform:uppercase;color:rgba(168,220,232,0.5);}
+.order-total strong{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;font-weight:700;color:var(--gold);
+}
+
+.btn-order{
+  width:100%;
+  padding:1.1rem;
+  background:linear-gradient(135deg,var(--sky),var(--teal));
+  color:var(--white);
+  font-family:'Jost',sans-serif;
+  font-size:0.7rem;font-weight:300;
+  letter-spacing:0.35em;text-transform:uppercase;
+  border:none;cursor:pointer;
+  transition:all 0.4s;
+  position:relative;overflow:hidden;
+}
+.btn-order::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.btn-order:hover{transform:translateY(-2px);box-shadow:0 15px 40px rgba(56,182,216,0.3);}
+.btn-order:hover::before{opacity:1;}
+
+/* Success toast */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;
+  background:rgba(14,110,140,0.95);
+  border:1px solid var(--sky);
+  color:var(--white);
+  padding:1rem 1.8rem;
+  font-size:0.75rem;font-weight:300;
+  letter-spacing:0.1em;
+  backdrop-filter:blur(10px);
+  transform:translateY(100px);opacity:0;
+  transition:all 0.5s cubic-bezier(0.16,1,0.3,1);
+  z-index:999;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast svg{width:18px;height:18px;color:var(--gold);flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<canvas id="waterCanvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">PU<span>R</span>E</a>
+  <div class="nav-right">
+    <a href="#story">Histoire</a>
+    <a href="#products">Gamme</a>
+    <a href="#values">Valeurs</a>
+    <a href="#" class="nav-btn">Commander</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">P</div>
+  <div class="rings">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Eau de source alpine · Embouteillée à la source</p>
+    <h1 class="hero-title">
+      PURE
+      <em>L'eau vivante</em>
+    </h1>
+    <p class="hero-subtitle">Captée à 1 800 mètres d'altitude. Filtrée par la nature pendant des millénaires.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-glass">Découvrir la gamme</a>
+      <a href="#story" class="btn-gold">Notre histoire</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Défiler</span>
+    <div class="scroll-track"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item"><div class="marquee-dot"></div>Source Alpine</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>pH 7.4 Équilibré</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Zéro Additif</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Emballage Recyclable</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Certifié Bio</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Carbone Neutre</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Filtration Naturelle</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>1 800m d'Altitude</div>
+    <!-- duplicate -->
+    <div class="marquee-item"><div class="marquee-dot"></div>Source Alpine</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>pH 7.4 Équilibré</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Zéro Additif</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Emballage Recyclable</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Certifié Bio</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Carbone Neutre</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Filtration Naturelle</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>1 800m d'Altitude</div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="story-left reveal-left">
+    <div class="story-img-frame">
+      <div class="story-img-inner">
+        <svg class="big-drop" viewBox="0 0 200 240" fill="none">
+          <defs>
+            <linearGradient id="dg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38b6d8" stop-opacity="0.9"/>
+              <stop offset="50%" stop-color="#0e6e8c" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#020a0f" stop-opacity="0.5"/>
+            </linearGradient>
+            <radialGradient id="shine" cx="35%" cy="30%">
+              <stop offset="0%" stop-color="white" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="white" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path d="M100 10 C100 10, 20 100, 20 150 C20 195 56 230 100 230 C144 230 180 195 180 150 C180 100 100 10 100 10Z"
+            fill="url(#dg)" stroke="rgba(56,182,216,0.6)" stroke-width="1.5"/>
+          <path d="M100 10 C100 10, 20 100, 20 150 C20 195 56 230 100 230 C144 230 180 195 180 150 C180 100 100 10 100 10Z"
+            fill="url(#shine)"/>
+          <!-- inner highlight -->
+          <path d="M75 60 C70 80 60 110 62 140" stroke="rgba(255,255,255,0.2)" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <!-- bubbles -->
+          <circle cx="130" cy="170" r="8" fill="rgba(255,255,255,0.06)" stroke="rgba(56,182,216,0.3)" stroke-width="1"/>
+          <circle cx="80" cy="190" r="5" fill="rgba(255,255,255,0.04)" stroke="rgba(56,182,216,0.2)" stroke-width="1"/>
+          <circle cx="140" cy="140" r="4" fill="rgba(255,255,255,0.06)" stroke="rgba(56,182,216,0.25)" stroke-width="1"/>
+          <!-- text in drop -->
+          <text x="100" y="145" font-family="Playfair Display, serif" font-size="22" font-weight="900"
+            fill="rgba(255,255,255,0.7)" text-anchor="middle" letter-spacing="4">PURE</text>
+          <text x="100" y="165" font-family="Jost, sans-serif" font-size="7"
+            fill="rgba(168,220,232,0.6)" text-anchor="middle" letter-spacing="3">EAU NATURELLE</text>
+        </svg>
+      </div>
+    </div>
+    <div class="story-badge">
+      <strong>2020</strong>
+      <span>Fondée</span>
+    </div>
+  </div>
+  <div class="story-right reveal-right">
+    <p class="s-label">Notre histoire</p>
+    <h2 class="s-title">Née dans les <em>hauteurs</em>,<br/>faite pour vous</h2>
+    <p>Tout a commencé par une découverte : une source cachée au cœur des Alpes, à 1 800 mètres d'altitude, que la nature protège depuis des millénaires. Son eau, filtrée lentement à travers des strates de roche cristalline, porte une pureté que aucun procédé industriel ne pourrait reproduire.</p>
+    <p>Chez PURE, nous ne faisons pas d'eau. Nous la préservons. Notre rôle s'arrête là où la nature a déjà tout fait parfaitement.</p>
+    <div class="story-line">
+      <div class="story-stat">
+        <div class="story-stat-n">7.4</div>
+        <div class="story-stat-l">pH parfait</div>
+      </div>
+      <div class="story-stat">
+        <div class="story-stat-n">0</div>
+        <div class="story-stat-l">Traitement chimique</div>
+      </div>
+      <div class="story-stat">
+        <div class="story-stat-n">1800</div>
+        <div class="story-stat-l">Mètres d'altitude</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-head reveal">
+    <p class="s-label">Notre gamme</p>
+    <h2 class="s-title">Trois expressions<br/>d'une même <em>pureté</em></h2>
+  </div>
+  <div class="prod-grid reveal">
+    <div class="prod-card">
+      <div class="prod-num">01</div>
+      <div class="prod-name">PURE <em>Classique</em></div>
+      <p class="prod-desc">L'eau de source dans toute sa simplicité. Une minéralité légère et équilibrée, idéale au quotidien pour toute la famille.</p>
+      <div class="prod-price">À partir de 0,90€</div>
+      <div class="prod-sizes">50cl · 1L · 1,5L</div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-num">02</div>
+      <div class="prod-name">PURE <em>Pétillante</em></div>
+      <p class="prod-desc">Naturellement gazéifiée à la source. Des bulles fines et persistantes qui éveillent les sens. Pour les moments qui pétillent.</p>
+      <div class="prod-price">À partir de 1,20€</div>
+      <div class="prod-sizes">33cl · 75cl</div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-num">03</div>
+      <div class="prod-name">PURE <em>Prestige</em></div>
+      <p class="prod-desc">Notre cuvée d'exception, captée dans les profondeurs alpines. Embouteillée dans un flacon en verre soufflé à la main.</p>
+      <div class="prod-price">À partir de 4,50€</div>
+      <div class="prod-sizes">Édition limitée · 75cl</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="values">
+  <div class="reveal">
+    <p class="s-label">Nos engagements</p>
+    <h2 class="s-title">Ce qui nous rend <em>différents</em></h2>
+  </div>
+  <div class="features-grid">
+    <div class="feat reveal">
+      <svg class="feat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="24" cy="24" r="20"/>
+        <path d="M24 8 C24 8 12 20 12 28 C12 34 17 40 24 40 C31 40 36 34 36 28 C36 20 24 8 24 8Z" fill="rgba(56,182,216,0.15)" stroke="currentColor"/>
+      </svg>
+      <h3 class="feat-title">Source préservée</h3>
+      <p class="feat-text">Notre source est protégée dans un périmètre naturel de 500 hectares, loin de toute pollution. Aucun accès industriel, aucune intervention humaine sur le bassin versant.</p>
+    </div>
+    <div class="feat reveal">
+      <svg class="feat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M24 4 L28 16 L42 16 L30 24 L34 38 L24 30 L14 38 L18 24 L6 16 L20 16Z" fill="rgba(201,169,110,0.15)"/>
+      </svg>
+      <h3 class="feat-title">Zéro additif certifié</h3>
+      <p class="feat-text">Aucun traitement chimique, aucun minéral ajouté. Chaque bouteille PURE est analysée par un laboratoire indépendant. La composition que vous lisez est celle de la nature, pas la nôtre.</p>
+    </div>
+    <div class="feat reveal">
+      <svg class="feat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="24" cy="24" r="18"/>
+        <path d="M16 24 L20 28 L32 18"/>
+      </svg>
+      <h3 class="feat-title">Carbone neutre</h3>
+      <p class="feat-text">Notre empreinte carbone est certifiée neutre depuis 2022. Bouteilles 100% recyclées et recyclables, énergie renouvelable sur tous nos sites. Parce que la planète mérite la même pureté.</p>
+    </div>
+    <div class="feat reveal">
+      <svg class="feat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="8" y="8" width="32" height="32" rx="4"/>
+        <path d="M16 24 L32 24 M24 16 L24 32"/>
+      </svg>
+      <h3 class="feat-title">Traçabilité totale</h3>
+      <p class="feat-text">Scannez le QR code de votre bouteille : retrouvez le nom de la source, la date de captage, l'altitude exacte et l'analyse minérale complète. La transparence n'est pas un slogan, c'est notre promesse.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FULLBLEED QUOTE -->
+<div class="fullbleed">
+  <p class="fullbleed-quote reveal">
+    "L'eau est la seule boisson<br/>pour un homme <strong>sage</strong>."
+  </p>
+  <p class="fullbleed-author reveal">— Henry David Thoreau</p>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="reveal">
+    <p class="s-label">Ils nous font confiance</p>
+    <h2 class="s-title">Ce que disent<br/>nos <em>clients</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi reveal">
+      <p class="testi-text">Une eau d'une légèreté incroyable. On sent vraiment la différence avec les eaux du commerce. Je ne peux plus m'en passer depuis que j'ai goûté la Prestige.</p>
+      <p class="testi-author">Sophie M., Paris</p>
+      <p class="testi-stars">★★★★★</p>
+    </div>
+    <div class="testi reveal">
+      <p class="testi-text">En tant que chef, je suis très exigeant sur la qualité de l'eau que je sers. PURE Pétillante est la seule que je propose dans mon restaurant. Mes clients la demandent par nom.</p>
+      <p class="testi-author">Marc L., Chef étoilé</p>
+      <p class="testi-stars">★★★★★</p>
+    </div>
+    <div class="testi reveal">
+      <p class="testi-text">J'ai découvert PURE lors d'un événement sportif et je suis conquis. Le pH 7.4 est parfait pour la récupération. C'est devenu mon eau d'entraînement quotidienne.</p>
+      <p class="testi-author">Karim D., Athlète</p>
+      <p class="testi-stars">★★★★★</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="logo" href="#">PU<span>R</span>E</a>
+      <p>L'eau de source alpine, captée à 1 800m d'altitude, préservée dans sa pureté originelle depuis 2020.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Produits</h4>
+      <ul>
+        <li><a href="#">PURE Classique</a></li>
+        <li><a href="#">PURE Pétillante</a></li>
+        <li><a href="#">PURE Prestige</a></li>
+        <li><a href="#">Coffrets cadeaux</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Marque</h4>
+      <ul>
+        <li><a href="#">Notre histoire</a></li>
+        <li><a href="#">Nos sources</a></li>
+        <li><a href="#">Durabilité</a></li>
+        <li><a href="#">Presse</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Commander</a></li>
+        <li><a href="#">Distributeurs</a></li>
+        <li><a href="#">Restauration</a></li>
+        <li><a href="#">Nous écrire</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 PURE — Tous droits réservés</p>
+    <p>Eau de source naturelle · Source des Alpes · France</p>
+    <p>Mentions légales · Politique de confidentialité</p>
+  </div>
+</footer>
+
+<script>
+// ── WATER CANVAS ──
+const canvas = document.getElementById('waterCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, t = 0;
+const waves = [
+  {amp:30,freq:0.008,speed:0.012,phase:0,y:0.6,color:'rgba(56,182,216,0.4)'},
+  {amp:20,freq:0.012,speed:0.018,phase:2,y:0.65,color:'rgba(14,110,140,0.3)'},
+  {amp:15,freq:0.006,speed:0.008,phase:4,y:0.7,color:'rgba(56,182,216,0.2)'},
+];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+function drawWave(w){
+  ctx.beginPath();
+  ctx.moveTo(0,H);
+  for(let x=0;x<=W;x+=4){
+    const y=H*w.y+Math.sin(x*w.freq+t*w.speed+w.phase)*w.amp;
+    ctx.lineTo(x,y);
+  }
+  ctx.lineTo(W,H);ctx.closePath();
+  ctx.fillStyle=w.color;ctx.fill();
+}
+function animateWater(){
+  ctx.clearRect(0,0,W,H);
+  waves.forEach(drawWave);
+  t++;requestAnimationFrame(animateWater);
+}
+animateWater();
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),i*80);
+  });
+},{threshold:0.12});
+revealEls.forEach(r=>obs.observe(r));
+
+// ── PARALLAX HERO BG TEXT ──
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY;
+  document.querySelector('.hero-bg-text').style.transform=`translateY(calc(-50% + ${s*0.3}px))`;
+});
+</script>
+</body>
+</html>
